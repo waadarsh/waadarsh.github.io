@@ -4,31 +4,360 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aadarsh Unni Wilson</title>
-<meta name="description" content="Software engineer. Personal projects: Ryz.AI (on-device AI chat for Android) and Pocketfin (Jellyfin server for Android).">
+<meta name="description" content="Software engineer in Kerala, India. Creator of Ryz.AI (private, on-device AI chat for Android) and Pocketfin (a Jellyfin media server that runs on an Android phone).">
+<link rel="canonical" href="https://waadarsh.github.io/">
+<meta property="og:title" content="Aadarsh Unni Wilson">
+<meta property="og:description" content="Ryz.AI, private on-device AI chat for Android, and Pocketfin, a Jellyfin server that runs on your phone.">
+<meta property="og:url" content="https://waadarsh.github.io/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c2628">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.6; color: #1a1a1a; }
-h1 { margin-bottom: 0.2rem; }
-h2 { margin-top: 2rem; }
-.tag { color: #555; margin-top: 0; }
-a { color: #0b57d0; }
-@media (prefers-color-scheme: dark) { body { background: #121212; color: #e6e6e6; } .tag { color: #aaa; } a { color: #8ab4f8; } }
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1315);--alt:light-dark(#f4f7f6,#0e1a1c);
+--ink:light-dark(#0f1d1e,#e4eeec);--mute:light-dark(#526463,#97aba9);
+--line:light-dark(#e1e8e7,#1c2c2e);--card:light-dark(#ffffff,#122023);
+--hero:#0c2628;--heroInk:#eef6f4;--heroMute:#a9c4c0;
+--ryz:#f2643a;--ryzSoft:light-dark(#fff0ea,#2a1812);
+--fin:#3f7ff0;--finSoft:light-dark(#ebf2ff,#111d33);
+--leaf:#7fe0c4;--gpu:light-dark(#94a3b8,#64748b);--cpu:light-dark(#cbd5e1,#334155)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,20px)}
+.wrap{max-width:1160px;margin:0 auto}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--hero) 94%,transparent);backdrop-filter:blur(10px);color:var(--heroInk);padding:0 max(5vw,20px);border-bottom:1px solid #ffffff14}
+nav .wrap{display:flex;gap:4px 24px;align-items:center;flex-wrap:wrap;min-height:60px}
+nav .brand{font:600 17px "Space Grotesk",sans-serif;margin-right:auto;text-decoration:none;display:flex;align-items:center;gap:10px}
+nav .brand i{width:30px;height:30px;border-radius:9px;background:var(--leaf);color:var(--hero);display:grid;place-items:center;font:700 13px "Space Grotesk",sans-serif;font-style:normal}
+nav a:not(.brand){text-decoration:none;color:var(--heroMute);font-size:15px;padding:12px 0}
+nav a:not(.brand):hover{color:var(--heroInk)}
+
+/* hero */
+header{background:var(--hero);color:var(--heroInk)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.kicker{color:var(--leaf);font-weight:500;font-size:15px;margin-bottom:16px}
+header h1{font-size:clamp(40px,6vw,64px);font-weight:700}
+header .intro{color:var(--heroMute);font-size:clamp(17px,1.6vw,19px);max-width:33rem;margin-top:20px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:transform .15s,border-color .15s}
+.btn:hover{transform:translateY(-1px);border-color:var(--mute)}
+.btn.main{background:var(--c);border-color:var(--c);color:#fff}
+header .btn{background:transparent;border-color:#ffffff33;color:var(--heroInk)}
+header .btn:hover{border-color:#ffffff80}
+header .btn.main{background:var(--c);border-color:var(--c)}
+.btn svg{width:17px;height:17px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--leaf);outline-offset:3px;border-radius:12px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;padding-top:24px;border-top:1px solid #ffffff1f;color:var(--heroMute);font-size:14px}
+.facts b{display:block;color:var(--heroInk);font:600 17px "Space Grotesk",sans-serif}
+
+/* app sections */
+section.app:nth-of-type(even){background:var(--alt)}
+.head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.head h2{font-size:clamp(36px,5vw,52px);margin-right:4px}
+.tag{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--soft);color:var(--c)}
+.tag.plain{background:var(--card);color:var(--mute);border:1px solid var(--line)}
+.lead{font-size:clamp(17px,1.7vw,20px);max-width:46rem;color:var(--mute);margin-top:18px}
+.new{margin-top:24px;max-width:46rem;padding:14px 18px;border-radius:12px;background:var(--soft);font-size:15px}
+.new b{color:var(--c)}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:44px;align-items:start}
+h3{font-size:21px;font-weight:600;margin-bottom:6px}
+.sub{color:var(--mute);font-size:14px;margin-bottom:18px}
+
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin-bottom:36px}
+.big div{color:var(--mute);font-size:14px;line-height:1.4}
+.big strong{display:block;font:700 clamp(34px,4vw,46px)/1 "Space Grotesk",sans-serif;color:var(--c);margin-bottom:8px;letter-spacing:-.02em}
+
+/* chart */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--alt);border:1px solid var(--line);margin-bottom:20px;flex-wrap:wrap}
+.tabs button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:var(--mute);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0000001f}
+.key{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-bottom:14px;flex-wrap:wrap}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--k);vertical-align:-1px}
+.model{padding:14px 0;border-top:1px solid var(--line)}
+.model:first-of-type{border-top:0;padding-top:4px}
+.model p{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:8px}
+.model p b{color:var(--ink);font:600 15px "Space Grotesk",sans-serif}
+.bar{display:grid;grid-template-columns:2.6em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:13px;margin-top:5px}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--k);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-top:14px;line-height:1.5}
+
+/* features */
+ul.feat{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 32px}
+ul.feat li{padding:18px 0;border-top:1px solid var(--line)}
+ul.feat b{display:block;font:600 16px "Space Grotesk",sans-serif;margin-bottom:4px}
+ul.feat span{color:var(--mute);font-size:15px}
+
+aside .panel+.panel{margin-top:20px}
+aside h3{font-size:18px;margin-bottom:12px}
+aside ul,aside ol{margin:0;padding-left:1.2em;color:var(--mute);font-size:15px}
+aside li{margin:6px 0}aside li::marker{color:var(--c)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-weight:500;color:var(--mute);font-size:13px}
+td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+.asr{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.asr div{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--mute)}
+.asr strong{display:block;font:700 24px "Space Grotesk",sans-serif;color:var(--c)}
+.dl{margin-top:20px}.dl .btn{flex:1 1 auto;justify-content:center}
+
+
+/* app tiles */
+.apps{display:grid;gap:16px}
+.app-tile{display:flex;gap:18px;align-items:center;padding:22px;border-radius:20px;background:#ffffff0d;border:1px solid #ffffff1f;text-decoration:none;color:var(--heroMute);font-size:15px;transition:background .15s,border-color .15s}
+.app-tile:hover{background:#ffffff17;border-color:#ffffff40}
+.app-tile b{display:block;color:var(--heroInk);font:600 20px "Space Grotesk",sans-serif;margin-bottom:2px}
+.ic{flex:none;width:56px;height:56px;border-radius:16px}
+.ic.ryz{display:grid;place-items:center;background:#2d4fa0;color:#fff;font:600 28px "Space Grotesk",sans-serif}
+.head .logo{width:52px;height:52px;border-radius:14px}
+/* footer */
+footer{background:var(--hero);color:var(--heroMute)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+footer h2{color:var(--heroInk);font-size:clamp(28px,3.5vw,38px);margin-bottom:10px}
+footer .btn{background:transparent;border-color:#ffffff33;color:var(--heroInk)}
+footer .btns{margin-top:0}
+footer small{display:block;grid-column:1/-1;padding-top:24px;border-top:1px solid #ffffff1f;font-size:13px}
+footer small a{color:var(--heroInk)}
+
+@media(max-width:860px){header .wrap,.cols,footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){nav .hide{display:none}.asr{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<h1>Aadarsh Unni Wilson</h1>
-<p class="tag">Software engineer based in Kerala, India. Python, machine learning and generative AI.</p>
 
-<h2>Projects</h2>
+<nav aria-label="Main"><div class="wrap">
+  <a class="brand" href="#top"><i>AW</i>Aadarsh Unni Wilson</a>
+  <a href="#ryz">Ryz.AI</a>
+  <a href="#pocketfin">Pocketfin</a>
+  <a class="hide" href="privacy.html">Privacy</a>
+  <a href="#contact">Contact</a>
+</div></nav>
 
-<h3>Ryz.AI (beta)</h3>
-<p>A private AI chat app for Android that runs small language models entirely on the phone, using the Snapdragon NPU, GPU or CPU through llama.cpp. It supports tool calling with confirm-before-acting, MCP servers, vision and file input, and on-device transcription. No accounts, analytics or crash reporting. Closed source, in beta.</p>
-<p><a href="https://github.com/waadarsh/local-chat-releases">Downloads and details</a> · <a href="privacy.html">Privacy policy</a></p>
+<header id="top" class="band"><div class="wrap">
+  <div>
+    <p class="kicker">Software engineer · Kerala, India</p>
+    <h1>I build AI and media apps that run on your own phone.</h1>
+    <p class="intro">I'm Aadarsh Unni Wilson. I work on Python, machine learning and generative AI. On the side I make Android apps that keep your chats and your media on hardware you already own.</p>
+    <div class="btns">
+      <a class="btn" href="https://github.com/waadarsh">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/aadarsh-unni-wilson-r3117/">LinkedIn</a>
+    </div>
+    <div class="facts">
+      <div><b>On device</b>NPU, GPU or CPU</div>
+      <div><b>No tracking</b>No accounts or analytics</div>
+      <div><b>Tested on real phones</b>Galaxy S23 and S26 Ultra</div>
+    </div>
+  </div>
+  <div class="apps">
+    <a class="app-tile" href="#ryz"><span class="ic ryz">R</span><span><b>Ryz.AI</b>Private AI chat that runs on your phone. Beta, v0.23.0.</span></a>
+    <a class="app-tile" href="#pocketfin"><img class="ic" src="images/pocketfin_logo.svg" width="56" height="56" alt=""><span><b>Pocketfin</b>A Jellyfin server on your phone. Stable, v1.3.0.</span></a>
+  </div>
+</div></header>
 
-<h3>Pocketfin</h3>
-<p>A Jellyfin media server that runs directly on an Android phone, with no root and no always-on PC. Forked from Fishbowl and trimmed to Jellyfin only. GPL v3.</p>
-<p><a href="https://github.com/waadarsh/Pocketfin">Source on GitHub</a></p>
+<section id="ryz" class="band app" style="--c:var(--ryz);--soft:var(--ryzSoft)"><div class="wrap">
+  <div class="head"><h2>Ryz.AI</h2><span class="tag">Beta · v0.23.0</span><span class="tag plain">Android 12+</span><span class="tag plain">Closed source</span></div>
+  <p class="lead">A private AI chat app that runs small language models entirely on your phone, on the Snapdragon NPU, GPU or CPU. There's no account, no server, no ads, no analytics and no crash reporting, so your chats never leave the device. It was called Local Chat until 0.22.</p>
+  <p class="new"><b>New in 0.23.0:</b> the Ryz.AI name, a Material 3 Expressive look in your wallpaper's colours, a glowing message box while the model replies, a new icon and start-up animation, and a back swipe that works everywhere.</p>
 
-<h2>Contact</h2>
-<p><a href="https://github.com/waadarsh">GitHub</a> · <a href="https://www.linkedin.com/in/aadarsh-unni-wilson-r3117/">LinkedIn</a> · <a href="mailto:waadarsh@gmail.com">waadarsh@gmail.com</a></p>
+  <div class="cols">
+    <div>
+      <div class="big">
+        <div><strong>4,830</strong>tokens/s reading on the NPU, Qwen3.5 2B</div>
+        <div><strong>52.2</strong>tokens/s writing on the NPU, LFM3 1.7B</div>
+        <div><strong>8.9%</strong>word error on Malayalam speech, on the phone</div>
+      </div>
+
+      <div class="panel">
+        <h3>Writing speed by processor</h3>
+        <p class="sub" id="benchSub"></p>
+        <div class="tabs" role="tablist" aria-label="Phone">
+          <button type="button" role="tab" id="t-s26" aria-selected="true">Galaxy S26 Ultra</button>
+          <button type="button" role="tab" id="t-s23" aria-selected="false">Galaxy S23</button>
+        </div>
+        <div class="key"><span style="--k:var(--c)">NPU</span><span style="--k:var(--gpu)">GPU</span><span style="--k:var(--cpu)">CPU</span></div>
+        <div id="bench" role="tabpanel"></div>
+        <p class="note" id="benchNote"></p>
+      </div>
+    </div>
+
+    <aside>
+      <div class="panel">
+        <h3>Models you can download</h3>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th>Model</th><th>Size</th><th>Good for</th></tr></thead>
+          <tbody id="models"></tbody>
+        </table></div>
+        <div class="asr">
+          <div><strong>8.9%</strong>Malayalam word error</div>
+          <div><strong>6.9%</strong>Tamil word error</div>
+        </div>
+        <p class="note">Omnilingual ASR 1B on the S23's CPU, 14 short FLEURS clips, about 2.5 s per clip. A small test and a rough guide.</p>
+      </div>
+      <div class="panel">
+        <h3>You need</h3>
+        <ul>
+          <li>Android 12 or newer</li>
+          <li>Snapdragon 8 Gen 2 or newer for the NPU (Hexagon v73 to v85). Other phones use the GPU or CPU, more slowly.</li>
+          <li>About 1.5 to 3 GB of free memory while a model runs</li>
+          <li>1 to 2 GB of storage per model</li>
+        </ul>
+        <div class="btns dl">
+          <a class="btn main" href="https://github.com/waadarsh/local-chat-releases/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>Download the APK</a>
+          <a class="btn" href="privacy.html">Privacy policy</a>
+        </div>
+        <p class="note">Sideloaded for now, with a Google Play release being prepared. Check the APK against its .sha256 file before you install. Screenshots and full details are on <a href="https://github.com/waadarsh/local-chat-releases">GitHub</a>.</p>
+      </div>
+    </aside>
+  </div>
+
+  <ul class="feat" id="ryzFeat"></ul>
+</div></section>
+
+<section id="pocketfin" class="band app" style="--c:var(--fin);--soft:var(--finSoft)"><div class="wrap">
+  <div class="head"><img class="logo" src="images/pocketfin_logo.svg" width="52" height="52" alt=""><h2>Pocketfin</h2><span class="tag">Stable · v1.3.0</span><span class="tag plain">Android 10+</span><span class="tag plain">GPL v3</span></div>
+  <p class="lead">A Jellyfin media server that runs on an Android phone, with no root, no container and no computer left switched on. Other devices on your network connect to it like any Jellyfin server. It began as a fork of Fishbowl and is trimmed to Jellyfin only.</p>
+
+  <div class="cols">
+    <div>
+      <div class="big">
+        <div><strong>12.4.0</strong>Jellyfin Server</div>
+        <div><strong>8.1.3</strong>FFmpeg</div>
+        <div><strong>.NET 10</strong>runtime</div>
+      </div>
+      <div class="panel">
+        <h3>Get started</h3>
+        <ol>
+          <li>Download the latest APK and check it against its .sha256 file.</li>
+          <li>Grant all-files access and set battery use to unrestricted.</li>
+          <li>Wait for first-run setup, tap Start server, then Open Jellyfin.</li>
+          <li>Finish Jellyfin's setup wizard right away to create the admin account.</li>
+        </ol>
+        <p class="note">The server is at port 8096 on the phone's address. Media goes in a PocketfinMedia folder by default.</p>
+      </div>
+    </div>
+
+    <aside>
+      <div class="panel">
+        <h3>You need</h3>
+        <ul>
+          <li>A 64-bit ARM phone (arm64-v8a)</li>
+          <li>Android 10 or newer</li>
+          <li>Under 1 GB of free space, plus your media</li>
+        </ul>
+        <p class="note">Tested so far on a Samsung Galaxy S23.</p>
+        <div class="btns dl">
+          <a class="btn main" href="https://github.com/waadarsh/Pocketfin/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>Download the APK</a>
+          <a class="btn" href="https://github.com/waadarsh/Pocketfin">Source on GitHub</a>
+        </div>
+        <p class="note">Not affiliated with Jellyfin, Microsoft, Termux or Google.</p>
+      </div>
+    </aside>
+  </div>
+
+  <ul class="feat" id="finFeat"></ul>
+</div></section>
+
+<footer id="contact" class="band"><div class="wrap">
+  <div>
+    <h2>Get in touch</h2>
+    <p>Questions about Ryz.AI, Pocketfin or on-device AI are welcome. Bug reports go to each project's GitHub Issues.</p>
+  </div>
+  <div class="btns">
+    <a class="btn" href="https://github.com/waadarsh">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/aadarsh-unni-wilson-r3117/">LinkedIn</a>
+    <a class="btn" href="mailto:waadarsh@gmail.com">waadarsh@gmail.com</a>
+  </div>
+  <small>© 2026 Aadarsh Unni Wilson · <a href="privacy.html">Ryz.AI privacy policy</a></small>
+</div></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  const bench = {
+    s26: {
+      sub: "Tokens per second, from the app's own speed test (Q4_0).",
+      note: "Qwen and LFM3 measured on v0.19.0; Gemma 4 on GPU and CPU measured later. Heat is the phone's reading after each run.",
+      rows: [
+        ["LFM3 1.7B", "Reading 3,928 · 36.6 °C", [52.2, 31.3, 31.0]],
+        ["Qwen3.5 2B", "Reading 4,830 · 32.2 °C", [45.2, 29.6, 24.2]],
+        ["Gemma 4 E2B", "Reading 4,220 · 37.2 °C", [35.7, 23.4, 18.4]]
+      ]
+    },
+    s23: {
+      sub: "Tokens per second, llama.cpp benchmark on Snapdragon 8 Gen 2 (Q4_0).",
+      note: "Gemma 4 was measured on the NPU only.",
+      rows: [
+        ["LFM3 1.7B", "Reading 3,712", [42.3, 15.8, 22.2]],
+        ["Qwen3.5 2B", "Reading 3,264", [35.2, 14.4, 14.6]],
+        ["Gemma 4 E2B", "Reading 2,966", [27.5]]
+      ]
+    }
+  };
+  const top = 55, keys = ["var(--c)", "var(--gpu)", "var(--cpu)"], names = ["NPU", "GPU", "CPU"];
+
+  const show = id => {
+    const d = bench[id];
+    $("benchSub").textContent = d.sub;
+    $("benchNote").textContent = d.note;
+    $("bench").innerHTML = d.rows.map(([m, r, v]) =>
+      `<div class="model"><p><b>${esc(m)}</b><span>${esc(r)}</span></p>` +
+      v.map((x, i) => `<div class="bar" style="--k:${keys[i]}"><span>${names[i]}</span><i style="width:0"></i><span>${x}</span></div>`).join("") +
+      `</div>`).join("");
+    requestAnimationFrame(() => requestAnimationFrame(() =>
+      $("bench").querySelectorAll(".bar").forEach(b =>
+        b.querySelector("i").style.width = (parseFloat(b.lastElementChild.textContent) / top * 100) + "%")));
+    for (const t of ["s26", "s23"]) $("t-" + t).setAttribute("aria-selected", t === id);
+  };
+  $("t-s26").addEventListener("click", () => show("s26"));
+  $("t-s23").addEventListener("click", () => show("s23"));
+  show("s26");
+
+  const models = [
+    ["Qwen3.5 2B", "1.2 GB", "Chat, files, pictures, tools"],
+    ["LFM3 1.7B", "1.0 GB", "Fast chat"],
+    ["Gemma 4 E2B", "2.8 GB", "Tools and MCP servers"],
+    ["Qwen3-ASR 0.6B", "0.8 GB", "English and Hindi speech"],
+    ["Omnilingual ASR 1B", "1.0 GB", "Malayalam, Tamil and more"]
+  ];
+  $("models").innerHTML = models.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+
+  const feat = (id, list) => $(id).innerHTML =
+    list.map(([b, s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join("");
+  feat("ryzFeat", [
+    ["Chat that thinks", "Thinking mode, streaming replies and a memory guard that keeps the phone responsive."],
+    ["Files and pictures", "Photos, scanned pages, PDF, DOCX, TXT and Markdown."],
+    ["Phone tools that ask first", "Calendar, contacts, alarms, timers, texts, maps and file search, each with a confirm step."],
+    ["MCP servers", "Add a server by web address and its tools join the chat."],
+    ["Reminders and memory notes", "Scheduled reminders that open a new chat, and notes that carry across chats."],
+    ["Speech and transcription", "On-device models or the phone's own recognizer, including Indian languages."],
+    ["Phone functions (beta)", "On Android 17, runs functions other apps publish, with your confirmation each time."],
+    ["Updates you can trust", "Checks the checksum, version and signing key, and never installs without your tap."]
+  ]);
+  feat("finFeat", [
+    ["Server control", "Start, stop and restart Jellyfin, and open its web page in the app."],
+    ["Hardware transcoding", "Optional chip decode for H.264, HEVC, VP9 and AV1, encode for H.264 and HEVC, and subtitle burn-in."],
+    ["Low-memory profile", "Keeps Jellyfin lean on phones with under 4 GB of RAM."],
+    ["Movie importer", "Sorts downloads into Jellyfin's folder layout."],
+    ["Backup and restore", "Settings, accounts and server config in one file."],
+    ["Remote access", "Finds Tailscale and shows the server's Tailscale address."],
+    ["Pocketfin theme", "Material 3 Expressive styling for Jellyfin web and, optionally, other Jellyfin apps."],
+    ["Maintenance", "Activity log, diagnostics, crash-loop protection and password reset."]
+  ]);
+}
+</script>
 </body>
 </html>
