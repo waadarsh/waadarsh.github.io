@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aadarsh Unni Wilson</title>
-<meta name="description" content="Software engineer in Kerala, India. Creator of Ryz.AI (private, on-device AI chat for Android) and Pocketfin (a Jellyfin media server that runs on an Android phone).">
+<meta name="description" content="Software engineer in Kerala, India. Creator of Ryz.AI (private, on-device AI chat for Android), Pocketfin (a Jellyfin media server that runs on an Android phone) and Expressive Charts (a Material 3 Expressive chart library for Jetpack Compose).">
 <link rel="canonical" href="https://waadarsh.github.io/">
 <meta property="og:title" content="Aadarsh Unni Wilson">
-<meta property="og:description" content="Ryz.AI, private on-device AI chat for Android, and Pocketfin, a Jellyfin server that runs on your phone.">
+<meta property="og:description" content="Ryz.AI, private on-device AI chat for Android, and Pocketfin, a Jellyfin server that runs on your phone, and Expressive Charts, a chart library for Jetpack Compose.">
 <meta property="og:url" content="https://waadarsh.github.io/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0c2628">
@@ -22,6 +22,7 @@
 --hero:#0c2628;--heroInk:#eef6f4;--heroMute:#a9c4c0;
 --ryz:#f2643a;--ryzSoft:light-dark(#fff0ea,#2a1812);
 --fin:#3f7ff0;--finSoft:light-dark(#ebf2ff,#111d33);
+--ec:#8a5cf0;--ecSoft:light-dark(#f3eeff,#1d1533);
 --leaf:#7fe0c4;--gpu:light-dark(#94a3b8,#64748b);--cpu:light-dark(#cbd5e1,#334155)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -121,6 +122,9 @@ td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
 .app-tile b{display:block;color:var(--heroInk);font:600 20px "Space Grotesk",sans-serif;margin-bottom:2px}
 .ic{flex:none;width:56px;height:56px;border-radius:16px}
 .ic.ryz{display:grid;place-items:center;background:#2d4fa0;color:#fff;font:600 28px "Space Grotesk",sans-serif}
+.ic.ec{display:grid;place-items:center;background:#6b3fd6;color:#fff;font:600 24px "Space Grotesk",sans-serif}
+.head .ic{width:52px;height:52px;border-radius:14px}
+pre.gradle{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:13px/1.5 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;word-break:break-all}
 .head .logo{width:52px;height:52px;border-radius:14px}
 /* footer */
 footer{background:var(--hero);color:var(--heroMute)}
@@ -141,6 +145,7 @@ footer small a{color:var(--heroInk)}
   <a class="brand" href="#top"><i>AW</i>Aadarsh Unni Wilson</a>
   <a href="#ryz">Ryz.AI</a>
   <a href="#pocketfin">Pocketfin</a>
+  <a class="hide" href="#charts">Charts</a>
   <a class="hide" href="privacy.html">Privacy</a>
   <a href="#contact">Contact</a>
 </div></nav>
@@ -163,6 +168,7 @@ footer small a{color:var(--heroInk)}
   <div class="apps">
     <a class="app-tile" href="#ryz"><span class="ic ryz">R</span><span><b>Ryz.AI</b>Private AI chat that runs on your phone. Beta, v0.23.0.</span></a>
     <a class="app-tile" href="#pocketfin"><img class="ic" src="pocketfin_logo.svg" width="56" height="56" alt=""><span><b>Pocketfin</b>A Jellyfin server on your phone. Stable, v1.3.0.</span></a>
+    <a class="app-tile" href="#charts"><span class="ic ec" aria-hidden="true">EC</span><span><b>Expressive Charts</b>Material 3 Expressive charts for Jetpack Compose. v0.1.0 on Maven Central.</span></a>
   </div>
 </div></header>
 
@@ -270,10 +276,37 @@ footer small a{color:var(--heroInk)}
   <ul class="feat" id="finFeat"></ul>
 </div></section>
 
+<section id="charts" class="band app" style="--c:var(--ec);--soft:var(--ecSoft)"><div class="wrap">
+  <div class="head"><span class="ic ec" aria-hidden="true">EC</span><h2>Expressive Charts</h2><span class="tag">v0.1.0</span><span class="tag plain">minSdk 24</span><span class="tag plain">Apache 2.0</span></div>
+  <p class="lead">An open-source chart library for Jetpack Compose in the style of Material 3 Expressive, with rounded and wavy forms, shape markers, springy entrances and dynamic colour. It's drawn on Compose Canvas and needs nothing beyond Compose and Material 3. It is an independent design, not a Google product.</p>
+
+  <div class="cols">
+    <div>
+      <div class="panel">
+        <h3>Charts</h3>
+        <p class="note">Line, area, bar (grouped and stacked), pie, donut, ring, gauge, scatter, histogram, heatmap, radar, box plot, candlestick and timeline, plus metric tiles, sparklines and goal lines.</p>
+      </div>
+    </div>
+    <aside>
+      <div class="panel">
+        <h3>Add it to your app</h3>
+        <p class="note">From Maven Central:</p>
+        <pre class="gradle">implementation("io.github.waadarsh:expressive-charts:0.1.0")</pre>
+        <p class="note">Built with Compose BOM 2026.12.00, so your app needs compileSdk 37.1 or later.</p>
+        <div class="btns dl">
+          <a class="btn main" href="https://github.com/waadarsh/expressive-charts">Source and screenshots on GitHub</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <ul class="feat" id="ecFeat"></ul>
+</div></section>
+
 <footer id="contact" class="band"><div class="wrap">
   <div>
     <h2>Get in touch</h2>
-    <p>Questions about Ryz.AI, Pocketfin or on-device AI are welcome. Bug reports go to each project's GitHub Issues.</p>
+    <p>Questions about Ryz.AI, Pocketfin, Expressive Charts or on-device AI are welcome. Bug reports go to each project's GitHub Issues.</p>
   </div>
   <div class="btns">
     <a class="btn" href="https://github.com/waadarsh">GitHub</a>
@@ -357,6 +390,12 @@ footer small a{color:var(--heroInk)}
     ["Remote access", "Finds Tailscale and shows the server's Tailscale address."],
     ["Pocketfin theme", "Material 3 Expressive styling for Jellyfin web and, optionally, other Jellyfin apps."],
     ["Maintenance", "Activity log, diagnostics, crash-loop protection and password reset."]
+  ]);
+  feat("ecFeat", [
+    ["Dynamic colour", "Colours come from MaterialTheme, so dynamic colour and dark theme work with no setup."],
+    ["Not colour alone", "Each series gets its own marker shape and legend swatch."],
+    ["Accessible", "Every chart has a text summary for screen readers, and tappable charts can be stepped through mark by mark."],
+    ["Tap to read values", "Values show above the plot, never over the data."]
   ]);
 }
 </script>
