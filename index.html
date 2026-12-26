@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aadarsh Unni Wilson</title>
-<meta name="description" content="Software engineer in Kerala, India. Creator of Ryz.AI (private, on-device AI chat for Android), Pocketfin (a Jellyfin media server that runs on an Android phone) and Expressive Charts (a Material 3 Expressive chart library for Jetpack Compose).">
+<meta name="description" content="Software engineer in Kerala, India. Creator of Ryz.AI (private, on-device AI chat for Android), Pocketfin (a Jellyfin media server that runs on an Android phone), Expressive Charts (a Material 3 Expressive chart library for Jetpack Compose) and Drive Assist (an experimental trip logger with on-device object detection).">
 <link rel="canonical" href="https://waadarsh.github.io/">
 <meta property="og:title" content="Aadarsh Unni Wilson">
-<meta property="og:description" content="Ryz.AI, private on-device AI chat for Android, and Pocketfin, a Jellyfin server that runs on your phone, and Expressive Charts, a chart library for Jetpack Compose.">
+<meta property="og:description" content="Ryz.AI, private on-device AI chat for Android, and Pocketfin, a Jellyfin server that runs on your phone, Expressive Charts, a chart library for Jetpack Compose, and Drive Assist, an experimental trip logger with on-device object detection.">
 <meta property="og:url" content="https://waadarsh.github.io/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0c2628">
@@ -23,6 +23,7 @@
 --ryz:#f2643a;--ryzSoft:light-dark(#fff0ea,#2a1812);
 --fin:#3f7ff0;--finSoft:light-dark(#ebf2ff,#111d33);
 --ec:#8a5cf0;--ecSoft:light-dark(#f3eeff,#1d1533);
+--da:#b45309;--daSoft:light-dark(#fff4e5,#2a1d0c);
 --leaf:#7fe0c4;--gpu:light-dark(#94a3b8,#64748b);--cpu:light-dark(#cbd5e1,#334155)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -123,6 +124,9 @@ td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
 .ic{flex:none;width:56px;height:56px;border-radius:16px}
 .ic.ryz{display:grid;place-items:center;background:#2d4fa0;color:#fff;font:600 28px "Space Grotesk",sans-serif}
 .ic.ec{display:grid;place-items:center;background:#6b3fd6;color:#fff;font:600 24px "Space Grotesk",sans-serif}
+.ic.da{display:grid;place-items:center;background:#b45309;color:#fff;font:600 24px "Space Grotesk",sans-serif}
+.warn{margin-top:24px;max-width:46rem;padding:16px 18px;border-radius:12px;background:var(--soft);border-left:4px solid var(--c);font-size:15px}
+.warn b{color:var(--c)}
 .head .ic{width:52px;height:52px;border-radius:14px}
 pre.gradle{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:13px/1.5 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;word-break:break-all}
 .head .logo{width:52px;height:52px;border-radius:14px}
@@ -146,6 +150,7 @@ footer small a{color:var(--heroInk)}
   <a href="#ryz">Ryz.AI</a>
   <a href="#pocketfin">Pocketfin</a>
   <a class="hide" href="#charts">Charts</a>
+  <a class="hide" href="#drive">Drive Assist</a>
   <a class="hide" href="privacy.html">Privacy</a>
   <a href="#contact">Contact</a>
 </div></nav>
@@ -169,6 +174,7 @@ footer small a{color:var(--heroInk)}
     <a class="app-tile" href="#ryz"><span class="ic ryz">R</span><span><b>Ryz.AI</b>Private AI chat that runs on your phone. Beta, v0.23.0.</span></a>
     <a class="app-tile" href="#pocketfin"><img class="ic" src="pocketfin_logo.svg" width="56" height="56" alt=""><span><b>Pocketfin</b>A Jellyfin server on your phone. Stable, v1.3.0.</span></a>
     <a class="app-tile" href="#charts"><span class="ic ec" aria-hidden="true">EC</span><span><b>Expressive Charts</b>Material 3 Expressive charts for Jetpack Compose. v0.1.0 on Maven Central.</span></a>
+    <a class="app-tile" href="#drive"><span class="ic da" aria-hidden="true">DA</span><span><b>Drive Assist</b>Trip logger with experimental on-device object detection. Lab build, v0.3.22-lab.</span></a>
   </div>
 </div></header>
 
@@ -303,10 +309,55 @@ footer small a{color:var(--heroInk)}
   <ul class="feat" id="ecFeat"></ul>
 </div></section>
 
+<section id="drive" class="band app" style="--c:var(--da);--soft:var(--daSoft)"><div class="wrap">
+  <div class="head"><span class="ic da" aria-hidden="true">DA</span><h2>Drive Assist</h2><span class="tag">Experimental lab build · v0.3.22-lab</span><span class="tag plain">Android 12+</span><span class="tag plain">GPL v3</span></div>
+  <p class="lead">An Android trip logger for riding or driving, with an experimental test of on-device object detection. It records trips with GPS, motion data and the phone's camera, runs detection models on the phone's NPU, GPU or CPU, and can speak short warnings such as "Vehicle ahead".</p>
+  <p class="warn"><b>Not a safety system.</b> Drive Assist is a research and test build, written and tested by one person, mainly on a Samsung Galaxy S23. It only records and speaks warnings and never controls your vehicle. Its warnings can come late, early or not at all, so it does not replace your own attention on the road. Live detection is off until you turn it on.</p>
+
+  <div class="cols">
+    <div>
+      <div class="big">
+        <div><strong>7.7 ms</strong>YOLO26-M int8 per picture on the S23</div>
+        <div><strong>0.70</strong>mAP50 on road classes (128 COCO photos)</div>
+        <div><strong>~30 fps</strong>live picture on the S23</div>
+      </div>
+      <div class="panel">
+        <h3>Get started</h3>
+        <ol>
+          <li>Download the latest APK, check it against its .sha256 file and install it.</li>
+          <li>Open Home &gt; Models and benchmark and tap Download recommended on Wi-Fi.</li>
+          <li>Tap Benchmark to measure your phone's NPU, GPU and CPU speed.</li>
+          <li>To try live detection, turn on Record rear camera, then Live detection (experimental), and start a trip.</li>
+        </ol>
+        <p class="note">The public build has no Google Maps key, so routes are shown on OpenFreeMap. It is debug-signed for sideloading.</p>
+      </div>
+    </div>
+
+    <aside>
+      <div class="panel">
+        <h3>You need</h3>
+        <ul>
+          <li>Android 12 or newer</li>
+          <li>Wi-Fi to download the detection models</li>
+        </ul>
+        <p class="note">Tested mainly on a Samsung Galaxy S23. Each release lists what was and wasn't tested.</p>
+        <div class="btns dl">
+          <a class="btn main" href="https://github.com/waadarsh/drive-assist-releases/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>Download the APK</a>
+          <a class="btn" href="https://github.com/waadarsh/drive-assist-releases/releases">Release notes</a>
+          <a class="btn" href="https://github.com/waadarsh/drive-assist-releases">Models and licences</a>
+        </div>
+        <p class="note">Trips, video and detection logs stay on the phone unless you press Share. No account, no ads, no analytics.</p>
+      </div>
+    </aside>
+  </div>
+
+  <ul class="feat" id="daFeat"></ul>
+</div></section>
+
 <footer id="contact" class="band"><div class="wrap">
   <div>
     <h2>Get in touch</h2>
-    <p>Questions about Ryz.AI, Pocketfin, Expressive Charts or on-device AI are welcome. Bug reports go to each project's GitHub Issues.</p>
+    <p>Questions about Ryz.AI, Pocketfin, Expressive Charts, Drive Assist or on-device AI are welcome. Bug reports go to each project's GitHub Issues.</p>
   </div>
   <div class="btns">
     <a class="btn" href="https://github.com/waadarsh">GitHub</a>
@@ -396,6 +447,14 @@ footer small a{color:var(--heroInk)}
     ["Not colour alone", "Each series gets its own marker shape and legend swatch."],
     ["Accessible", "Every chart has a text summary for screen readers, and tappable charts can be stepped through mark by mark."],
     ["Tap to read values", "Values show above the plot, never over the data."]
+  ]);
+  feat("daFeat", [
+    ["Trip log", "GPS and motion data for every trip, titled from where it started to where it ended. Trips under 25 m are not saved."],
+    ["Ride player", "Plays a whole ride as one timeline, with boxes, distances and time to collision."],
+    ["Spoken warnings", "\"Vehicle ahead\", \"Vehicle close\" and side warnings, each with its own switch, on the alarm audio channel."],
+    ["Your own vehicle", "Optional models outline your bike or bonnet and the road, so your own vehicle isn't flagged."],
+    ["Models you choose", "Nothing is bundled. Models download only when you tap Download, and each is checked against its checksum."],
+    ["Blocked lens", "If the view stays dark and flat, recording moves to another back lens."]
   ]);
 }
 </script>
