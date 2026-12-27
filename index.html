@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Aadarsh Unni Wilson</title>
-<meta name="description" content="Software engineer in Kerala, India. Creator of Ryz.AI (private, on-device AI chat for Android), Pocketfin (a Jellyfin media server that runs on an Android phone), Expressive Charts (a Material 3 Expressive chart library for Jetpack Compose) and Drive Assist (an experimental trip logger with on-device object detection).">
+<meta name="description" content="Software engineer in Kerala, India, making Android software that runs on your own phone: Ryz.AI (private, on-device AI chat), Pocketfin (a Jellyfin media server on your phone), Expressive Charts (a Material 3 Expressive chart library for Jetpack Compose) and Drive Assist (an experimental trip logger with on-device object detection).">
 <link rel="canonical" href="https://waadarsh.github.io/">
 <meta property="og:title" content="Aadarsh Unni Wilson">
-<meta property="og:description" content="Ryz.AI, private on-device AI chat for Android, and Pocketfin, a Jellyfin server that runs on your phone, Expressive Charts, a chart library for Jetpack Compose, and Drive Assist, an experimental trip logger with on-device object detection.">
+<meta property="og:description" content="Four Android projects: Ryz.AI, private on-device AI chat; Pocketfin, a Jellyfin server on your phone; Expressive Charts, a chart library for Jetpack Compose; and Drive Assist, an experimental trip logger with on-device object detection.">
 <meta property="og:url" content="https://waadarsh.github.io/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0c2628">
+<script>if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -28,7 +30,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
 p{margin:0}
@@ -43,6 +45,7 @@ nav .brand{font:600 17px "Space Grotesk",sans-serif;margin-right:auto;text-decor
 nav .brand i{width:30px;height:30px;border-radius:9px;background:var(--leaf);color:var(--hero);display:grid;place-items:center;font:700 13px "Space Grotesk",sans-serif;font-style:normal}
 nav a:not(.brand){text-decoration:none;color:var(--heroMute);font-size:15px;padding:12px 0}
 nav a:not(.brand):hover{color:var(--heroInk)}
+nav .links{display:flex;gap:4px 24px;flex-wrap:wrap}
 
 /* hero */
 header{background:var(--hero);color:var(--heroInk)}
@@ -53,6 +56,7 @@ header .intro{color:var(--heroMute);font-size:clamp(17px,1.6vw,19px);max-width:3
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:transform .15s,border-color .15s}
 .btn:hover{transform:translateY(-1px);border-color:var(--mute)}
+.btn:active{transform:scale(.97)}
 .btn.main{background:var(--c);border-color:var(--c);color:#fff}
 header .btn{background:transparent;border-color:#ffffff33;color:var(--heroInk)}
 header .btn:hover{border-color:#ffffff80}
@@ -91,7 +95,7 @@ h3{font-size:21px;font-weight:600;margin-bottom:6px}
 .model p{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:8px}
 .model p b{color:var(--ink);font:600 15px "Space Grotesk",sans-serif}
 .bar{display:grid;grid-template-columns:2.6em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:13px;margin-top:5px}
-.bar i{display:block;height:10px;border-radius:5px;background:var(--k);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--k);transition:width .9s cubic-bezier(.2,.8,.2,1)}
 .bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .note{font-size:13px;color:var(--mute);margin-top:14px;line-height:1.5}
 
@@ -118,8 +122,11 @@ td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* app tiles */
 .apps{display:grid;gap:16px}
-.app-tile{display:flex;gap:18px;align-items:center;padding:22px;border-radius:20px;background:#ffffff0d;border:1px solid #ffffff1f;text-decoration:none;color:var(--heroMute);font-size:15px;transition:background .15s,border-color .15s}
+.app-tile{display:flex;gap:18px;align-items:center;padding:22px;border-radius:20px;background:#ffffff0d;border:1px solid #ffffff1f;text-decoration:none;color:var(--heroMute);font-size:15px;transition:background .2s,border-color .2s,transform .35s cubic-bezier(.2,.8,.2,1)}
 .app-tile:hover{background:#ffffff17;border-color:#ffffff40}
+.app-tile:active{transform:scale(.98)}
+.app-tile .ic{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+@media(hover:hover){.app-tile:hover{transform:translateY(-3px)}.app-tile:hover .ic{transform:scale(1.08) rotate(-4deg)}}
 .app-tile b{display:block;color:var(--heroInk);font:600 20px "Space Grotesk",sans-serif;margin-bottom:2px}
 .ic{flex:none;width:56px;height:56px;border-radius:16px}
 .warn{margin-top:24px;max-width:46rem;padding:16px 18px;border-radius:12px;background:var(--soft);border-left:4px solid var(--c);font-size:15px}
@@ -136,34 +143,94 @@ footer .btns{margin-top:0}
 footer small{display:block;grid-column:1/-1;padding-top:24px;border-top:1px solid #ffffff1f;font-size:13px}
 footer small a{color:var(--heroInk)}
 
+/* motion: only when the page script marked the page (.motion), so content shows without JS */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.motion header .wrap>div:first-child>*,.motion .app-tile{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.motion header .wrap>div:first-child>:nth-child(2){animation-delay:.08s}
+.motion header .wrap>div:first-child>:nth-child(3){animation-delay:.16s}
+.motion header .wrap>div:first-child>:nth-child(4){animation-delay:.24s}
+.motion header .wrap>div:first-child>:nth-child(5){animation-delay:.32s}
+.motion .app-tile:nth-child(1){animation-delay:.2s}.motion .app-tile:nth-child(2){animation-delay:.3s}
+.motion .app-tile:nth-child(3){animation-delay:.4s}.motion .app-tile:nth-child(4){animation-delay:.5s}
+.motion :is(.app .head,.app .lead,.app .new,.app .warn,.big>div,.panel,.feat li,footer .wrap>div){opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.motion :is(.app .head,.app .lead,.app .new,.app .warn,.big>div,.panel,.feat li,footer .wrap>div).in{opacity:1;transform:none}
+.motion .app .head .logo{transform:scale(.6) rotate(-10deg);transition:transform .9s cubic-bezier(.3,1.6,.5,1) .1s}
+.motion .app .head.in .logo{transform:none}
+@supports (animation-timeline:scroll()){
+  @keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .motion nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--leaf);transform-origin:0 50%;animation:progress linear both;animation-timeline:scroll(root)}
+}
+
+/* hidden resume (7 taps on the AW badge) */
+nav .brand i{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+nav .brand i.tap{transform:scale(1.18) rotate(-8deg)}
+#cv{width:min(860px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px #0008;overflow:auto;overscroll-behavior:contain}
+#cv::backdrop{background:#03100fb3;backdrop-filter:blur(6px)}
+.motion #cv[open]{animation:cvIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes cvIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.cv-top{position:relative;background:var(--hero);color:var(--heroInk);padding:28px clamp(20px,4vw,40px)}
+.cv-top h2{font-size:clamp(28px,4vw,38px)}
+.cv-top p{color:var(--heroMute);margin-top:8px;font-size:15px}
+.cv-top .kicker{margin:0 0 8px}
+.cv-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cv-act .btn{min-height:40px;padding:0 16px;font-size:14px;background:transparent;border-color:#ffffff33;color:var(--heroInk);cursor:pointer;font-family:inherit}
+.cv-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:12px;border:1px solid #ffffff33;background:transparent;color:var(--heroInk);font-size:22px;line-height:1;cursor:pointer}
+.cv-body{padding:8px clamp(20px,4vw,40px) 32px}
+.cv-body section{padding-top:24px}
+.cv-body h3{font-size:13px;font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.cv-body p,.cv-body li{font-size:15px}
+.cv-body ul{margin:6px 0 0;padding-left:1.2em}.cv-body li{margin:4px 0}.cv-body li::marker{color:var(--leaf)}
+.cv-job+.cv-job{margin-top:18px}
+.cv-job header,.cv-job>div:first-child{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;align-items:baseline}
+.cv-job b{font:600 17px "Space Grotesk",sans-serif}
+.cv-job span{color:var(--mute);font-size:14px}
+.cv-org{color:var(--mute);font-size:14px;margin:2px 0 4px}
+.cv-skills{display:flex;flex-wrap:wrap;gap:8px}
+.cv-skills span{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--alt);border:1px solid var(--line)}
+.cv-proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.cv-proj div{padding:14px 16px;border-radius:14px;background:var(--alt);border:1px solid var(--line);font-size:14px;color:var(--mute)}
+.cv-proj b{display:block;color:var(--ink);font:600 15px "Space Grotesk",sans-serif;margin-bottom:4px}
+@media print{
+  :root{color-scheme:light}
+  body>:not(#cv){display:none!important}
+  #cv{position:static;width:auto;max-height:none;overflow:visible;box-shadow:none;border-radius:0}
+  #cv::backdrop{display:none}
+  .cv-top{background:none;color:#000;padding:0 0 12px;border-bottom:2px solid #000}
+  .cv-top p{color:#333}.cv-act,.cv-x{display:none}
+  .cv-job,.cv-proj div{break-inside:avoid}
+}
+
 @media(max-width:860px){header .wrap,.cols,footer .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){nav .hide{display:none}.asr{grid-template-columns:1fr}}
+@media(max-width:720px){nav .wrap{flex-wrap:nowrap;gap:16px;min-height:56px}nav .brand{flex:none;margin-right:0}nav .links{flex:1;flex-wrap:nowrap;gap:20px;overflow-x:auto;scrollbar-width:none;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}nav .links::-webkit-scrollbar{display:none}nav .links a{flex:none;white-space:nowrap}}
+@media(max-width:520px){nav .brand .name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.asr{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <nav aria-label="Main"><div class="wrap">
-  <a class="brand" href="#top"><i>AW</i>Aadarsh Unni Wilson</a>
-  <a href="#ryz">Ryz.AI</a>
-  <a href="#pocketfin">Pocketfin</a>
-  <a class="hide" href="#charts">Charts</a>
-  <a class="hide" href="#drive">Drive Assist</a>
-  <a class="hide" href="privacy.html">Privacy</a>
-  <a href="#contact">Contact</a>
+  <a class="brand" href="#top"><i>AW</i><span class="name">Aadarsh Unni Wilson</span></a>
+  <div class="links">
+    <a href="#ryz">Ryz.AI</a>
+    <a href="#pocketfin">Pocketfin</a>
+    <a href="#charts">Charts</a>
+    <a href="#drive">Drive Assist</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="#contact">Contact</a>
+  </div>
 </div></nav>
 
 <header id="top" class="band"><div class="wrap">
   <div>
     <p class="kicker">Software engineer · Kerala, India</p>
-    <h1>I build AI and media apps that run on your own phone.</h1>
-    <p class="intro">I'm Aadarsh Unni Wilson. I work on Python, machine learning and generative AI. On the side I make Android apps that keep your chats and your media on hardware you already own.</p>
+    <h1>I build AI, media and driving apps that run on your own phone.</h1>
+    <p class="intro">I'm Aadarsh Unni Wilson. I work on Python, machine learning and generative AI. On the side I make Android apps that keep your chats, your media and your trips on hardware you already own, and an open-source chart library for Jetpack Compose.</p>
     <div class="btns">
       <a class="btn" href="https://github.com/waadarsh">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/aadarsh-unni-wilson-r3117/">LinkedIn</a>
     </div>
     <div class="facts">
-      <div><b>On device</b>NPU, GPU or CPU</div>
-      <div><b>No tracking</b>No accounts or analytics</div>
+      <div><b>On-device AI</b>Chat and object detection on the NPU, GPU or CPU</div>
+      <div><b>No tracking</b>No accounts, ads or analytics</div>
       <div><b>Tested on real phones</b>Galaxy S23 and S26 Ultra</div>
     </div>
   </div>
@@ -296,6 +363,7 @@ footer small a{color:var(--heroInk)}
         <p class="note">From Maven Central:</p>
         <pre class="gradle">implementation("io.github.waadarsh:expressive-charts:0.1.0")</pre>
         <p class="note">Built with Compose BOM 2026.12.00, so your app needs compileSdk 37.1 or later.</p>
+        <p class="note">The library collects nothing and makes no network requests. It only draws the data your app gives it.</p>
         <div class="btns dl">
           <a class="btn main" href="https://github.com/waadarsh/expressive-charts">Source and screenshots on GitHub</a>
         </div>
@@ -340,6 +408,7 @@ footer small a{color:var(--heroInk)}
         <p class="note">Tested mainly on a Samsung Galaxy S23. Each release lists what was and wasn't tested.</p>
         <div class="btns dl">
           <a class="btn main" href="https://github.com/waadarsh/drive-assist-releases/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>Download the APK</a>
+          <a class="btn" href="drive-assist-privacy.html">Privacy policy</a>
           <a class="btn" href="https://github.com/waadarsh/drive-assist-releases/releases">Release notes</a>
           <a class="btn" href="https://github.com/waadarsh/drive-assist-releases">Models and licences</a>
         </div>
@@ -361,9 +430,126 @@ footer small a{color:var(--heroInk)}
     <a class="btn" href="https://www.linkedin.com/in/aadarsh-unni-wilson-r3117/">LinkedIn</a>
     <a class="btn" href="mailto:waadarsh@gmail.com">waadarsh@gmail.com</a>
   </div>
-  <small>© 2026 Aadarsh Unni Wilson · <a href="privacy.html">Ryz.AI privacy</a> · <a href="pocketfin-privacy.html">Pocketfin privacy</a></small>
+  <small>© 2026 Aadarsh Unni Wilson · <a href="privacy.html">Ryz.AI privacy</a> · <a href="pocketfin-privacy.html">Pocketfin privacy</a> · <a href="drive-assist-privacy.html">Drive Assist privacy</a></small>
 </div></footer>
 
+<dialog id="cv" aria-labelledby="cvName">
+  <div class="cv-top">
+    <p class="kicker">Profile and resume</p>
+    <h2 id="cvName">Aadarsh Unni Wilson</h2>
+    <p>Software Engineer II, Data Science at Nissan · GenAI platform: LLM gateway, Python SDK and multi-provider model integration · Kannur, Kerala, India</p>
+    <div class="cv-act">
+      <button class="btn" type="button" id="cvPrint">Save as PDF</button>
+      <a class="btn" href="https://www.linkedin.com/in/aadarsh-unni-wilson-r3117/">LinkedIn</a>
+      <a class="btn" href="https://github.com/waadarsh">GitHub</a>
+    </div>
+    <button class="cv-x" type="button" id="cvClose" aria-label="Close">&times;</button>
+  </div>
+  <div class="cv-body">
+    <section>
+      <h3>About</h3>
+      <p>I'm the primary developer and maintainer of the SDK, libraries and services behind Nissan's enterprise GenAI platform, which engineering teams in India and Japan build on. I was part of the original team that shipped its first release. The goal is simple: let teams ship LLM features without re-solving streaming, tool calling, caching, usage tracking and provider differences each time. I prefer small, interoperable libraries on open protocols over heavyweight frameworks, and I write tests alongside the code.</p>
+    </section>
+
+    <section>
+      <h3>Experience</h3>
+      <div class="cv-job">
+        <div><b>Software Engineer II</b><span>Apr 2024 – present</span></div>
+        <p class="cv-org">Nissan Digital India LLP · Thiruvananthapuram, Kerala · Hybrid</p>
+        <ul>
+          <li>Develop and maintain the Python SDK, a multi-provider LLM library (Azure OpenAI, AWS Bedrock, Google Gemini) and the FastAPI gateway that standardizes model access across the organization.</li>
+          <li>Maintain the shared platform library and admin portal: data models, pricing, audit logging and caching.</li>
+          <li>Delivered in 2026: cross-provider structured output and reasoning support, prompt caching with usage and cost tracking, budget enforcement, streaming reliability and context-window usage reporting.</li>
+          <li>Evaluate and add new models with each release, and built model retirement that moves projects to a named replacement without changing their keys or budgets.</li>
+          <li>Earlier in the role: dynamic SageMaker endpoint management for cost savings, and Stable Diffusion XL image generation through the platform APIs.</li>
+        </ul>
+      </div>
+      <div class="cv-job">
+        <div><b>Software Engineer</b><span>Aug 2022 – Apr 2024</span></div>
+        <p class="cv-org">Nissan Digital India LLP</p>
+        <ul>
+          <li>Built and demonstrated 15+ generative AI proofs of concept across business use cases, and evaluated Llama 2, GPT-3.5/4, PaLM and Gemini.</li>
+          <li>Built chatbots with context and memory on Azure OpenAI, and semantic search over enterprise knowledge with text embeddings.</li>
+          <li>Fine-tuned Stable Diffusion XL with LoRA for custom automotive design images.</li>
+          <li>Built a low-code app for quality and inspection checklists on the shop floor.</li>
+        </ul>
+      </div>
+      <div class="cv-job">
+        <div><b>RPA Developer</b><span>Jan 2021 – May 2022</span></div>
+        <p class="cv-org">USPL Airlabs</p>
+      </div>
+    </section>
+
+    <section>
+      <h3>Selected projects</h3>
+      <div class="cv-proj">
+        <div><b>Enterprise GenAI platform</b>Nissan's production platform for standardized LLM access, used by teams in India and Japan.</div>
+        <div><b>Python SDK</b>Primary author: async v2 API, streaming, tool calling and multi-image vision, with a full test suite.</div>
+        <div><b>Agent framework and MCP library</b>Prototypes with context compaction, tool permissions, sub-agents, memory, MCP servers and clients.</div>
+        <div><b>GraphRAG data agent</b>Prototype on Snowflake that answers questions across spreadsheets by finding how they join.</div>
+        <div><b>AI Workflow Builder</b>Prototype visual automation builder with an AI copilot that edits workflows through MCP.</div>
+        <div><b>Side projects</b><a href="#ryz">Ryz.AI</a>, <a href="#pocketfin">Pocketfin</a>, <a href="#charts">Expressive Charts</a> and <a href="#drive">Drive Assist</a>, all on this page.</div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Skills</h3>
+      <div class="cv-skills">
+        <span>Python</span><span>asyncio</span><span>FastAPI</span><span>SDK development</span><span>REST APIs</span><span>SSE and WebSocket streaming</span><span>pytest</span><span>AWS Bedrock</span><span>AWS SageMaker</span><span>Azure OpenAI</span><span>Google Gemini</span><span>Snowflake Cortex</span><span>PostgreSQL and pgvector</span><span>Vector databases</span><span>RAG</span><span>AI agents</span><span>Model Context Protocol</span><span>Model evaluation</span><span>Stable Diffusion</span><span>React</span><span>TypeScript</span><span>Kotlin</span><span>Android</span>
+      </div>
+    </section>
+
+    <section>
+      <h3>Education</h3>
+      <div class="cv-job">
+        <div><b>B.Tech, Computer Science and Engineering</b><span>2016 – 2020</span></div>
+        <p class="cv-org">Vimal Jyothi Engineering College</p>
+        <ul>
+          <li>Projects: abstractive text summarization with an attention-based RNN, and decentralized banking and lending on Ethereum.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h3>Recognition</h3>
+      <p>Standing Ovation award at Nissan Digital.</p>
+    </section>
+  </div>
+</dialog>
+
+<script>
+if (document.documentElement.classList.contains("motion")) {
+  const sel = ".app .head,.app .lead,.app .new,.app .warn,.big>div,.panel,.feat li,footer .wrap>div";
+  const count = el => {
+    const t = el.textContent, m = t.match(/^(~?)(\d[\d,]*(?:\.\d+)?)(\s?(?:ms|fps|%)?)$/);
+    if (!m) return;
+    const end = parseFloat(m[2].replace(/,/g, "")), dec = (m[2].split(".")[1] || "").length, comma = m[2].includes(",");
+    const fmt = v => comma ? v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v.toFixed(dec);
+    const t0 = performance.now();
+    const step = now => {
+      const k = Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = k < 1 ? m[1] + fmt(end * e) + m[3] : t;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(es => {
+    let n = 0;
+    for (const e of es) {
+      if (!e.isIntersecting) continue;
+      e.target.style.setProperty("--d", Math.min(n++ * 0.07, 0.42) + "s");
+      e.target.classList.add("in");
+      const s = e.target.matches(".big>div") && e.target.querySelector("strong");
+      if (s) count(s);
+      io.unobserve(e.target);
+    }
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  const watch = () => document.querySelectorAll(sel).forEach(el => el.classList.contains("in") || io.observe(el));
+  watch();
+  addEventListener("load", watch);
+  setTimeout(watch, 0);
+}
+</script>
 <script>
 {
   const $ = id => document.getElementById(id);
@@ -389,6 +575,16 @@ footer small a{color:var(--heroInk)}
       ]
     }
   };
+  let benchSeen = !document.documentElement.classList.contains("motion");
+  const growBars = () => benchSeen && requestAnimationFrame(() => requestAnimationFrame(() =>
+    $("bench").querySelectorAll(".bar").forEach((b, n) => {
+      const i = b.querySelector("i");
+      i.style.transitionDelay = (n * 0.04) + "s";
+      i.style.width = (parseFloat(b.lastElementChild.textContent) / top * 100) + "%";
+    })));
+  if (!benchSeen) new IntersectionObserver((es, o) => {
+    if (es.some(e => e.isIntersecting)) { benchSeen = true; growBars(); o.disconnect(); }
+  }, { threshold: 0.3 }).observe($("bench"));
   const top = 55, keys = ["var(--c)", "var(--gpu)", "var(--cpu)"], names = ["NPU", "GPU", "CPU"];
 
   const show = id => {
@@ -399,9 +595,7 @@ footer small a{color:var(--heroInk)}
       `<div class="model"><p><b>${esc(m)}</b><span>${esc(r)}</span></p>` +
       v.map((x, i) => `<div class="bar" style="--k:${keys[i]}"><span>${names[i]}</span><i style="width:0"></i><span>${x}</span></div>`).join("") +
       `</div>`).join("");
-    requestAnimationFrame(() => requestAnimationFrame(() =>
-      $("bench").querySelectorAll(".bar").forEach(b =>
-        b.querySelector("i").style.width = (parseFloat(b.lastElementChild.textContent) / top * 100) + "%")));
+    growBars();
     for (const t of ["s26", "s23"]) $("t-" + t).setAttribute("aria-selected", t === id);
   };
   $("t-s26").addEventListener("click", () => show("s26"));
@@ -453,6 +647,35 @@ footer small a{color:var(--heroInk)}
     ["Models you choose", "Nothing is bundled. Models download only when you tap Download, and each is checked against its checksum."],
     ["Blocked lens", "If the view stays dark and flat, recording moves to another back lens."]
   ]);
+}
+</script>
+<script>
+{
+  const cv = document.getElementById("cv"), badge = document.querySelector("nav .brand");
+  let taps = 0, timer;
+  if (cv && badge && cv.showModal) {
+    badge.addEventListener("click", e => {
+      taps++;
+      clearTimeout(timer);
+      timer = setTimeout(() => taps = 0, 2500);
+      if (taps >= 3) {
+        const i = badge.querySelector("i");
+        i.classList.add("tap");
+        setTimeout(() => i.classList.remove("tap"), 180);
+      }
+      if (taps >= 7) {
+        e.preventDefault();
+        taps = 0;
+        if (navigator.vibrate) navigator.vibrate(40);
+        cv.showModal();
+        cv.scrollTop = 0;
+      }
+    });
+    document.getElementById("cvClose").addEventListener("click", () => cv.close());
+    document.getElementById("cvPrint").addEventListener("click", () => print());
+    cv.addEventListener("click", e => { if (e.target === cv) cv.close(); });
+    cv.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => cv.close()));
+  }
 }
 </script>
 </body>

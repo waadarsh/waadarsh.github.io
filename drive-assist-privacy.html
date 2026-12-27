@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Drive Assist privacy policy</title>
+<meta name="description" content="Privacy policy for Drive Assist, an experimental Android trip logger with on-device object detection.">
+<link rel="canonical" href="https://waadarsh.github.io/drive-assist-privacy.html">
+<meta name="theme-color" content="#0c2628">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1315);--alt:light-dark(#f4f7f6,#0e1a1c);
+--ink:light-dark(#0f1d1e,#e4eeec);--mute:light-dark(#526463,#97aba9);
+--line:light-dark(#e1e8e7,#1c2c2e);--card:light-dark(#ffffff,#122023);
+--hero:#0c2628;--heroInk:#eef6f4;--heroMute:#a9c4c0;--da:#b45309;--leaf:#7fe0c4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--leaf);outline-offset:3px;border-radius:6px}
+.band{padding-inline:max(5vw,20px)}
+.wrap{max-width:760px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--hero) 94%,transparent);backdrop-filter:blur(10px);color:var(--heroInk);padding:0 max(5vw,20px);border-bottom:1px solid #ffffff14}
+nav .wrap{max-width:1160px;display:flex;gap:4px 24px;align-items:center;flex-wrap:wrap;min-height:60px}
+nav .brand{font:600 17px "Space Grotesk",sans-serif;margin-right:auto;text-decoration:none;display:flex;align-items:center;gap:10px}
+nav .brand i{width:30px;height:30px;border-radius:9px;background:var(--leaf);color:var(--hero);display:grid;place-items:center;font:700 13px "Space Grotesk",sans-serif;font-style:normal}
+nav a:not(.brand){text-decoration:none;color:var(--heroMute);font-size:15px;padding:12px 0}
+nav a:not(.brand):hover{color:var(--heroInk)}
+nav .links{display:flex;gap:4px 24px;flex-wrap:wrap}
+header{background:var(--hero);color:var(--heroInk);padding-block:clamp(40px,6vw,80px)}
+header p{color:var(--heroMute);margin-top:12px}
+header h1{font-size:clamp(34px,5vw,50px)}
+.summary{margin-top:28px;padding:18px 20px;border-radius:14px;background:#ffffff10;border:1px solid #ffffff22;color:var(--heroInk);font-size:17px}
+main{padding-block:clamp(36px,5vw,64px)}
+section+section{margin-top:44px}
+h2{font-size:24px;margin-bottom:12px}
+main p{margin:0 0 12px}
+ol,ul{margin:0 0 12px;padding-left:1.3em}li{margin:8px 0}li::marker{color:var(--da)}
+.box{background:var(--alt);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;font-size:15px}
+.box b{color:var(--da)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:13px}
+td:first-child{font-weight:600;white-space:nowrap}
+code{font-size:.92em;background:var(--alt);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+footer{background:var(--hero);color:var(--heroMute);padding-block:32px;font-size:14px}
+footer a{color:var(--heroInk)}
+@media(max-width:720px){nav .wrap{flex-wrap:nowrap;gap:16px;min-height:56px}nav .brand{flex:none;margin-right:0}nav .links{flex:1;flex-wrap:nowrap;gap:20px;overflow-x:auto;scrollbar-width:none;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}nav .links::-webkit-scrollbar{display:none}nav .links a{flex:none;white-space:nowrap}}
+@media(max-width:520px){nav .brand .name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media(max-width:600px){td:first-child{white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main"><div class="wrap">
+  <a class="brand" href="index.html"><i>AW</i><span class="name">Aadarsh Unni Wilson</span></a>
+  <div class="links">
+    <a href="index.html#ryz">Ryz.AI</a>
+    <a href="index.html#pocketfin">Pocketfin</a>
+    <a href="index.html#charts">Charts</a>
+    <a href="index.html#drive">Drive Assist</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="band"><div class="wrap">
+  <h1>Drive Assist privacy policy</h1>
+  <p>Last updated: 27 December 2026 · Drive Assist is an experimental Android app developed by Aadarsh Unni Wilson.</p>
+  <p class="summary">Drive Assist records trips and runs object detection on your phone. There's no account, no server of ours, no ads and no analytics. Your trips, video and detection logs stay on your phone unless you press Share, and the developer never receives them.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<section>
+  <h2>What the app records</h2>
+  <ul>
+    <li><b>Trips:</b> your route from GPS, with the phone's motion sensors, while a trip is running.</li>
+    <li><b>Video:</b> the rear camera, only if you turn on Record rear camera.</li>
+    <li><b>Detection logs:</b> what the detection models saw. Live detection is off until you turn it on.</li>
+  </ul>
+  <p>All of this is stored on your phone, and detection runs on the phone's own NPU, GPU or CPU. Nothing is uploaded for processing.</p>
+  <div class="box"><b>Not a safety system.</b> Drive Assist only records and speaks warnings and never controls your vehicle. Keep your own attention on the road.</div>
+</section>
+
+<section>
+  <h2>When the app goes online</h2>
+  <p>Drive Assist connects to the internet in only these two cases:</p>
+  <ol>
+    <li><b>Map tiles (OpenFreeMap),</b> to show your routes on a map. The map server sees which part of the map is shown and your internet address.</li>
+    <li><b>Model downloads,</b> only when you tap Download, from GitHub, Hugging Face or Google. The app checks every file it downloads against a published checksum.</li>
+  </ol>
+  <p>These requests go directly to the service involved, and its own privacy policy applies. Like any website, it sees your internet address and what was asked for.</p>
+</section>
+
+<section>
+  <h2>Sharing</h2>
+  <p>A trip, a detection log or a benchmark result leaves your phone only when you press Share and pick where it goes. The app sends nothing on its own.</p>
+</section>
+
+<section>
+  <h2>Changes to this policy</h2>
+  <p>If this policy changes, the date at the top of this page will be updated.</p>
+</section>
+
+<section>
+  <h2>Contact</h2>
+  <p>Aadarsh Unni Wilson, <a href="mailto:waadarsh@gmail.com">waadarsh@gmail.com</a></p>
+</section>
+
+</div></main>
+
+<footer class="band"><div class="wrap">© 2026 Aadarsh Unni Wilson · <a href="index.html">Back to home</a> · <a href="privacy.html">Ryz.AI privacy policy</a> · <a href="pocketfin-privacy.html">Pocketfin privacy policy</a></div></footer>
+
+</body>
+</html>
