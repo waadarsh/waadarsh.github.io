@@ -122,9 +122,6 @@ td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
 .app-tile:hover{background:#ffffff17;border-color:#ffffff40}
 .app-tile b{display:block;color:var(--heroInk);font:600 20px "Space Grotesk",sans-serif;margin-bottom:2px}
 .ic{flex:none;width:56px;height:56px;border-radius:16px}
-.ic.ryz{display:grid;place-items:center;background:#2d4fa0;color:#fff;font:600 28px "Space Grotesk",sans-serif}
-.ic.ec{display:grid;place-items:center;background:#6b3fd6;color:#fff;font:600 24px "Space Grotesk",sans-serif}
-.ic.da{display:grid;place-items:center;background:#b45309;color:#fff;font:600 24px "Space Grotesk",sans-serif}
 .warn{margin-top:24px;max-width:46rem;padding:16px 18px;border-radius:12px;background:var(--soft);border-left:4px solid var(--c);font-size:15px}
 .warn b{color:var(--c)}
 .head .ic{width:52px;height:52px;border-radius:14px}
@@ -171,15 +168,15 @@ footer small a{color:var(--heroInk)}
     </div>
   </div>
   <div class="apps">
-    <a class="app-tile" href="#ryz"><span class="ic ryz">R</span><span><b>Ryz.AI</b>Private AI chat that runs on your phone. Beta, v0.23.0.</span></a>
+    <a class="app-tile" href="#ryz"><img class="ic" src="ryz_logo.svg" width="56" height="56" alt=""><span><b>Ryz.AI</b>Private AI chat that runs on your phone. Beta, v0.23.0.</span></a>
     <a class="app-tile" href="#pocketfin"><img class="ic" src="pocketfin_logo.svg" width="56" height="56" alt=""><span><b>Pocketfin</b>A Jellyfin server on your phone. Stable, v1.3.0.</span></a>
-    <a class="app-tile" href="#charts"><span class="ic ec" aria-hidden="true">EC</span><span><b>Expressive Charts</b>Material 3 Expressive charts for Jetpack Compose. v0.1.0 on Maven Central.</span></a>
-    <a class="app-tile" href="#drive"><span class="ic da" aria-hidden="true">DA</span><span><b>Drive Assist</b>Trip logger with experimental on-device object detection. Lab build, v0.3.22-lab.</span></a>
+    <a class="app-tile" href="#charts"><img class="ic" src="expressive_charts_logo.svg" width="56" height="56" alt=""><span><b>Expressive Charts</b>Material 3 Expressive charts for Jetpack Compose. v0.1.0 on Maven Central.</span></a>
+    <a class="app-tile" href="#drive"><img class="ic" src="drive_assist_logo.svg" width="56" height="56" alt=""><span><b>Drive Assist</b>Trip logger with experimental on-device object detection. Lab build, v0.3.22-lab.</span></a>
   </div>
 </div></header>
 
 <section id="ryz" class="band app" style="--c:var(--ryz);--soft:var(--ryzSoft)"><div class="wrap">
-  <div class="head"><h2>Ryz.AI</h2><span class="tag">Beta · v0.23.0</span><span class="tag plain">Android 12+</span><span class="tag plain">Closed source</span></div>
+  <div class="head"><img class="logo" src="ryz_logo.svg" width="52" height="52" alt=""><h2>Ryz.AI</h2><span class="tag">Beta · v0.23.0</span><span class="tag plain">Android 12+</span><span class="tag plain">Closed source</span></div>
   <p class="lead">A private AI chat app that runs small language models entirely on your phone, on the Snapdragon NPU, GPU or CPU. There's no account, no server, no ads, no analytics and no crash reporting, so your chats never leave the device. It was called Local Chat until 0.22.</p>
   <p class="new"><b>New in 0.23.0:</b> the Ryz.AI name, a Material 3 Expressive look in your wallpaper's colours, a glowing message box while the model replies, a new icon and start-up animation, and a back swipe that works everywhere.</p>
 
@@ -283,7 +280,7 @@ footer small a{color:var(--heroInk)}
 </div></section>
 
 <section id="charts" class="band app" style="--c:var(--ec);--soft:var(--ecSoft)"><div class="wrap">
-  <div class="head"><span class="ic ec" aria-hidden="true">EC</span><h2>Expressive Charts</h2><span class="tag">v0.1.0</span><span class="tag plain">minSdk 24</span><span class="tag plain">Apache 2.0</span></div>
+  <div class="head"><img class="logo" src="expressive_charts_logo.svg" width="52" height="52" alt=""><h2>Expressive Charts</h2><span class="tag">v0.1.0</span><span class="tag plain">minSdk 24</span><span class="tag plain">Apache 2.0</span></div>
   <p class="lead">An open-source chart library for Jetpack Compose in the style of Material 3 Expressive, with rounded and wavy forms, shape markers, springy entrances and dynamic colour. It's drawn on Compose Canvas and needs nothing beyond Compose and Material 3. It is an independent design, not a Google product.</p>
 
   <div class="cols">
@@ -310,7 +307,7 @@ footer small a{color:var(--heroInk)}
 </div></section>
 
 <section id="drive" class="band app" style="--c:var(--da);--soft:var(--daSoft)"><div class="wrap">
-  <div class="head"><span class="ic da" aria-hidden="true">DA</span><h2>Drive Assist</h2><span class="tag">Experimental lab build · v0.3.22-lab</span><span class="tag plain">Android 12+</span><span class="tag plain">GPL v3</span></div>
+  <div class="head"><img class="logo" src="drive_assist_logo.svg" width="52" height="52" alt=""><h2>Drive Assist</h2><span class="tag">Experimental lab build · v0.3.22-lab</span><span class="tag plain">Android 12+</span><span class="tag plain">GPL v3</span></div>
   <p class="lead">An Android trip logger for riding or driving, with an experimental test of on-device object detection. It records trips with GPS, motion data and the phone's camera, runs detection models on the phone's NPU, GPU or CPU, and can speak short warnings such as "Vehicle ahead".</p>
   <p class="warn"><b>Not a safety system.</b> Drive Assist is a research and test build, written and tested by one person, mainly on a Samsung Galaxy S23. It only records and speaks warnings and never controls your vehicle. Its warnings can come late, early or not at all, so it does not replace your own attention on the road. Live detection is off until you turn it on.</p>
 
