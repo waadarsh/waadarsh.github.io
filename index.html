@@ -246,7 +246,7 @@ nav .brand i.tap{transform:scale(1.18) rotate(-8deg)}
   <div class="apps">
     <a class="app-tile" href="#ryz"><img class="ic" src="ryz_logo.svg" width="56" height="56" alt=""><span><b>Ryz.AI</b>Private AI chat that runs on your phone. Beta, v0.23.0.</span></a>
     <a class="app-tile" href="#pocketfin"><img class="ic" src="pocketfin_logo.svg" width="56" height="56" alt=""><span><b>Pocketfin</b>A Jellyfin server on your phone. Stable, v1.3.0.</span></a>
-    <a class="app-tile" href="#charts"><img class="ic" src="expressive_charts_logo.svg" width="56" height="56" alt=""><span><b>Expressive Charts</b>Material 3 Expressive charts for Jetpack Compose. v0.1.0 on Maven Central.</span></a>
+    <a class="app-tile" href="#charts"><img class="ic" src="expressive_charts_logo.svg" width="56" height="56" alt=""><span><b>Expressive Charts</b>Material 3 Expressive charts for Jetpack Compose. v0.2.0 on Maven Central.</span></a>
     <a class="app-tile" href="#drive"><img class="ic" src="drive_assist_logo.svg" width="56" height="56" alt=""><span><b>Drive Assist</b>Trip logger with experimental on-device object detection. Lab build, v0.3.22-lab.</span></a>
   </div>
 </div></header>
@@ -356,21 +356,21 @@ nav .brand i.tap{transform:scale(1.18) rotate(-8deg)}
 </div></section>
 
 <section id="charts" class="band app" style="--c:var(--ec);--soft:var(--ecSoft)"><div class="wrap">
-  <div class="head"><img class="logo" src="expressive_charts_logo.svg" width="52" height="52" alt=""><h2>Expressive Charts</h2><span class="tag">v0.1.0</span><span class="tag plain">minSdk 24</span><span class="tag plain">Apache 2.0</span></div>
+  <div class="head"><img class="logo" src="expressive_charts_logo.svg" width="52" height="52" alt=""><h2>Expressive Charts</h2><span class="tag">v0.2.0</span><span class="tag plain">minSdk 24</span><span class="tag plain">Apache 2.0</span></div>
   <p class="lead">An open-source chart library for Jetpack Compose in the style of Material 3 Expressive, with rounded and wavy forms, shape markers, springy entrances and dynamic colour. It's drawn on Compose Canvas and needs nothing beyond Compose and Material 3. It is an independent design, not a Google product.</p>
 
   <div class="cols">
     <div>
       <div class="panel">
         <h3>Charts</h3>
-        <p class="note">Line, area, bar (grouped and stacked), pie, donut, ring, gauge, scatter, histogram, heatmap, radar, box plot, candlestick and timeline, plus metric tiles, sparklines and goal lines.</p>
+        <p class="note">Line, area, bar (grouped, stacked and horizontal), combo, waterfall, funnel, bullet, range band, pie, donut, ring, gauge, scatter, histogram, heatmap, calendar heatmap, radar, box plot, candlestick and timeline, plus metric tiles, sparklines and goal lines.</p>
       </div>
     </div>
     <aside>
       <div class="panel">
         <h3>Add it to your app</h3>
         <p class="note">From Maven Central:</p>
-        <pre class="gradle">implementation("io.github.waadarsh:expressive-charts:0.1.0")</pre>
+        <pre class="gradle">implementation("io.github.waadarsh:expressive-charts:0.2.0")</pre>
         <p class="note">Built with Compose BOM 2026.12.00, so your app needs compileSdk 37.1 or later.</p>
         <p class="note">The library collects nothing and makes no network requests. It only draws the data your app gives it.</p>
         <div class="btns dl">
@@ -657,7 +657,8 @@ if (document.documentElement.classList.contains("motion")) {
     ["Dynamic colour", "Colours come from MaterialTheme, so dynamic colour and dark theme work with no setup."],
     ["Not colour alone", "Each series gets its own marker shape and legend swatch."],
     ["Accessible", "Every chart has a text summary for screen readers, and tappable charts can be stepped through mark by mark."],
-    ["Tap to read values", "Values show above the plot, never over the data."]
+    ["Tap to read values", "Values show above the plot, never over the data."],
+    ["Zoom, scroll and notes", "New in 0.2.0: pinch to zoom and drag to scroll long series, notes on points and ranges, step lines and a height option on every chart."]
   ]);
   feat("daFeat", [
     ["Trip log", "GPS and motion data for every trip, titled from where it started to where it ended. Trips under 25 m are not saved."],
