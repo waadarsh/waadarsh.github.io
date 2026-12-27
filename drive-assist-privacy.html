@@ -66,57 +66,115 @@ footer a{color:var(--heroInk)}
     <a href="index.html#pocketfin">Pocketfin</a>
     <a href="index.html#charts">Charts</a>
     <a href="index.html#drive">Drive Assist</a>
+    <a href="index.html#privacy">Privacy</a>
     <a href="index.html#contact">Contact</a>
   </div>
 </div></nav>
 
 <header class="band"><div class="wrap">
   <h1>Drive Assist privacy policy</h1>
-  <p>Last updated: 27 December 2026 · Drive Assist is an experimental Android app developed by Aadarsh Unni Wilson.</p>
-  <p class="summary">Drive Assist records trips and runs object detection on your phone. There's no account, no server of ours, no ads and no analytics. Your trips, video and detection logs stay on your phone unless you press Share, and the developer never receives them.</p>
+  <p>Effective 27 December 2026 · Drive Assist (app.driveassist) version 0.3.22-lab, an experimental Android app developed by Aadarsh Unni Wilson.</p>
+  <p class="summary">There's no account, no server of ours, no ads, no analytics and no crash reporting. Your trips, GPS track, sensor readings, video and detection logs are stored on your phone and leave it only when you tap Share or Save to Movies. The app goes online only for map tiles, for update and model checks on GitHub, and for model downloads you start yourself.</p>
 </div></header>
 
 <main class="band"><div class="wrap">
 
+<p>This policy describes what the public build does today, read from its code. This build has no Google Maps key and no GitHub token, so maps always come from OpenFreeMap. If a later version does more, this policy changes first.</p>
+
 <section>
-  <h2>What the app records</h2>
-  <ul>
-    <li><b>Trips:</b> your route from GPS, with the phone's motion sensors, while a trip is running.</li>
-    <li><b>Video:</b> the rear camera, only if you turn on Record rear camera.</li>
-    <li><b>Detection logs:</b> what the detection models saw. Live detection is off until you turn it on.</li>
-  </ul>
-  <p>All of this is stored on your phone, and detection runs on the phone's own NPU, GPU or CPU. Nothing is uploaded for processing.</p>
-  <div class="box"><b>Not a safety system.</b> Drive Assist only records and speaks warnings and never controls your vehicle. Keep your own attention on the road.</div>
+  <h2>What the app collects, and where it goes</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Data</th><th>When</th><th>Leaves the phone?</th></tr></thead>
+    <tbody>
+      <tr><td>Location</td><td>GPS position, speed, bearing, altitude and accuracy, while a trip is recording.</td><td>Only if you share it</td></tr>
+      <tr><td>Motion sensors</td><td>Accelerometer, gyroscope and rotation, while a trip is recording.</td><td>Only if you share it</td></tr>
+      <tr><td>Rear-camera video</td><td>Only if you turn on Record rear camera, which is off by default. Saved with per-frame timestamps and camera calibration.</td><td>Only if you share it or tap Save to Movies</td></tr>
+      <tr><td>Live detection results</td><td>What was detected and how far, spoken alerts, timing and battery figures, only if you turn on Live detection.</td><td>Only if you share it</td></tr>
+      <tr><td>Detection test frames</td><td>Only while you run the Detection test. Frames aren't kept, except annotated snapshots and a per-frame log.</td><td>Only if you share it</td></tr>
+      <tr><td>Phone and camera details</td><td>Model, Android version, lens, sensor size and sensor list, when you build a share or run a test.</td><td>Only if you share it</td></tr>
+      <tr><td>Settings</td><td>When you change them, for example camera, map choice or update checks.</td><td>No</td></tr>
+    </tbody>
+  </table></div>
+  <p>Detection runs entirely on the phone. No picture, video or result is sent anywhere by the app.</p>
+</section>
+
+<section>
+  <h2>Permissions, and when the app asks</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Permission</th><th>When it's asked, and why</th></tr></thead>
+    <tbody>
+      <tr><td>Precise location</td><td>When you tap Start trip. Used only while a trip records, once a second. You can pick approximate location instead. The app never asks for background location.</td></tr>
+      <tr><td>Camera</td><td>When you start a trip with Record rear camera on, and when you start the Detection test.</td></tr>
+      <tr><td>Notifications</td><td>When you start a trip, a model download or the benchmark. Shows recording, download and update notifications with a Stop button.</td></tr>
+      <tr><td>Foreground service</td><td>Declared, not asked. Keeps a trip, download or benchmark running with the screen off, with a notification showing.</td></tr>
+      <tr><td>Keep the processor awake</td><td>Declared, not asked, so recording isn't paused with the screen off.</td></tr>
+      <tr><td>Ignore battery optimisation</td><td>Only when you tap the battery button on the home screen. Optional.</td></tr>
+      <tr><td>Install unknown apps</td><td>Only when you tap Install on an app update. Android takes you to its own screen to allow it.</td></tr>
+      <tr><td>Internet and network state</td><td>Declared, not asked. Network use is listed below.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The app has no microphone, Bluetooth, contacts, SMS, phone or storage permission. Motion sensors need no permission on Android. You can withdraw any permission in Android's settings.</p>
 </section>
 
 <section>
   <h2>When the app goes online</h2>
-  <p>Drive Assist connects to the internet in only these two cases:</p>
   <ol>
-    <li><b>Map tiles (OpenFreeMap),</b> to show your routes on a map. The map server sees which part of the map is shown and your internet address.</li>
-    <li><b>Model downloads,</b> only when you tap Download, from GitHub, Hugging Face or Google. The app checks every file it downloads against a published checksum.</li>
+    <li><b>Map tiles (OpenFreeMap),</b> when you open a trip's route map. It receives your internet address and which map area is shown. Your route is drawn on the phone and isn't sent.</li>
+    <li><b>Update and model-list checks (GitHub),</b> once a day when the app opens, and when you tap Check now or open the update panel. You can turn the daily check off in Models &gt; Updates. Only the public drive-assist-releases repository is contacted, and the version is compared on the phone.</li>
+    <li><b>App update downloads (GitHub),</b> only when you tap Download. Each file is checked against a SHA-256 checksum and is installed only when you tap Install.</li>
+    <li><b>Model downloads,</b> only when you tap Download on a model, from GitHub, Hugging Face or Google. Each file is checked against a SHA-256 checksum.</li>
   </ol>
-  <p>These requests go directly to the service involved, and its own privacy policy applies. Like any website, it sees your internet address and what was asked for.</p>
+  <p>These requests go directly to the service involved, and its own privacy policy applies. Like any website, it sees your internet address and what was asked for. Nothing about you or your trips is sent.</p>
+  <div class="box"><b>Spoken alerts:</b> the app gives Android's text-to-speech a short fixed phrase. Which engine speaks it, and whether that engine uses the network, depends on the engine installed on your phone.</div>
+</section>
+
+<section>
+  <h2>Where files are saved, and what stays after uninstall</h2>
+  <ul>
+    <li><b>Trips, recordings, videos, detection logs, models, settings and share files</b> are kept in the app's private storage. Uninstalling the app removes them. Other apps can't read this storage, and Android backup is switched off for the app.</li>
+    <li><b>Videos you save with Save to Movies</b> go to Movies/Drive Assist on your phone's shared storage. They stay after you uninstall, because you asked for a copy outside the app.</li>
+    <li><b>Anything you shared</b> is in the app you shared it with, and with its recipient.</li>
+  </ul>
 </section>
 
 <section>
   <h2>Sharing</h2>
-  <p>A trip, a detection log or a benchmark result leaves your phone only when you press Share and pick where it goes. The app sends nothing on its own.</p>
+  <p>Share opens Android's share sheet, and what you send and to whom is your choice. A full trip share contains your precise route with times, raw sensor readings, live detection logs and, if you include it, the video. Video can show people, vehicles and number plates, so think before sending it and follow the law where you are about recording in public. Import reads a trip file you choose on the phone and never fetches one from the internet.</p>
+</section>
+
+<section>
+  <h2>Keeping and deleting data</h2>
+  <ul>
+    <li><b>Trips, recordings and video</b> are kept until you delete the trip. A trip under 25 m is discarded when you stop it.</li>
+    <li><b>Raw recordings:</b> at the start of each trip the app keeps the newest 8 and removes older ones. Trip summaries and videos aren't affected.</li>
+    <li><b>Detection test sessions</b> are kept until you clear the app's storage in Android settings or uninstall. There's no delete button for them yet.</li>
+    <li><b>Models</b> can be deleted in Models, and <b>videos saved to Movies</b> in Gallery or My Files.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Age</h2>
+  <p>Drive Assist is for people 18 or older who hold a valid driving licence. It isn't meant for children and doesn't knowingly collect their data. The app doesn't ask for age or any account details.</p>
+</section>
+
+<section>
+  <h2>Safety notice</h2>
+  <div class="box"><b>Not a driver-assistance system.</b> Drive Assist is an experimental recorder and research tool. It never brakes or steers. Its spoken alerts, detections and distance estimates can be wrong or late and must not be relied on. The driver or rider stays fully responsible.</div>
 </section>
 
 <section>
   <h2>Changes to this policy</h2>
-  <p>If this policy changes, the date at the top of this page will be updated.</p>
+  <p>If this policy changes, the date at the top of this page will be updated. The full policy is also kept as <a href="https://github.com/waadarsh/drive-assist-releases/blob/main/PRIVACY.md">PRIVACY.md</a> in the Drive Assist releases repository.</p>
 </section>
 
 <section>
   <h2>Contact</h2>
-  <p>Aadarsh Unni Wilson, <a href="mailto:waadarsh@gmail.com">waadarsh@gmail.com</a></p>
+  <p>Questions: <a href="https://github.com/waadarsh/drive-assist-releases/issues">open an issue</a> on the Drive Assist releases repository, without real trip data. For a security or privacy problem, open a <a href="https://github.com/waadarsh/drive-assist-releases/security/advisories/new">private security advisory</a> there instead. You can also write to Aadarsh Unni Wilson at <a href="mailto:waadarsh@gmail.com">waadarsh@gmail.com</a>.</p>
 </section>
 
 </div></main>
 
-<footer class="band"><div class="wrap">© 2026 Aadarsh Unni Wilson · <a href="index.html">Back to home</a> · <a href="privacy.html">Ryz.AI privacy policy</a> · <a href="pocketfin-privacy.html">Pocketfin privacy policy</a></div></footer>
+<footer class="band"><div class="wrap">© 2026 Aadarsh Unni Wilson · <a href="index.html">Back to home</a> · <a href="index.html#privacy">All privacy policies</a></div></footer>
 
 </body>
 </html>
