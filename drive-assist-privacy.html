@@ -73,8 +73,8 @@ footer a{color:var(--heroInk)}
 
 <header class="band"><div class="wrap">
   <h1>Drive Assist privacy policy</h1>
-  <p>Effective 27 December 2026 · Drive Assist (app.driveassist) version 0.3.22-lab, an experimental Android app developed by Aadarsh Unni Wilson.</p>
-  <p class="summary">There's no account, no server of ours, no ads, no analytics and no crash reporting. Your trips, GPS track, sensor readings, video and detection logs are stored on your phone and leave it only when you tap Share or Save to Movies. The app goes online only for map tiles, for update and model checks on GitHub, and for model downloads you start yourself.</p>
+  <p>Effective 28 December 2026 · Drive Assist (app.driveassist) version 0.3.22-lab, an experimental Android app developed by Aadarsh Unni Wilson.</p>
+  <p class="summary">There's no account, no server of ours, no ads, no analytics and no crash reporting. Your trips, GPS track, sensor readings, video and detection logs are stored on your phone and leave it only when you tap Share or Save to Movies. The app goes online only for map tiles, for update and model checks on GitHub, and for model downloads you start yourself. The separate Google Maps build can also use Google's ARCore, which is off by default.</p>
 </div></header>
 
 <main class="band"><div class="wrap">
@@ -149,6 +149,18 @@ footer a{color:var(--heroInk)}
     <li><b>Raw recordings:</b> at the start of each trip the app keeps the newest 8 and removes older ones. Trip summaries and videos aren't affected.</li>
     <li><b>Detection test sessions</b> are kept until you clear the app's storage in Android settings or uninstall. There's no delete button for them yet.</li>
     <li><b>Models</b> can be deleted in Models, and <b>videos saved to Movies</b> in Gallery or My Files.</li>
+  </ul>
+</section>
+
+<section id="arcore">
+  <h2>ARCore (Google Maps build only, off by default)</h2>
+  <p>The public build on GitHub doesn't contain ARCore. The separate Google Maps build, from version 0.3.26-lab, includes ARCore functionality provided by Google, through Google Play Services for AR. Use of ARCore functionality is subject to the then-current <a href="https://policies.google.com/terms">Google Terms of Service</a> and <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+  <ul>
+    <li><b>Off by default.</b> ARCore runs only if you turn on ARCore pose tracking (experimental), for camera position, light estimate and ground plane, or ARCore extras, for depth and scene labels, in Settings. With both switches off, the app doesn't start ARCore.</li>
+    <li><b>What stays on the phone.</b> With ARCore on, camera positions and ARCore results are saved with the trip in app-private storage, like the rest of the trip. They leave the phone only if you share the trip, and they're removed when you delete the trip or uninstall the app.</li>
+    <li><b>What Google receives.</b> The app uses none of ARCore's cloud features (no Geospatial API, no Cloud Anchors, no Street View), so it sends Google no camera images or location for them. Google Play Services for AR still collects some data for Google's own purposes, such as device identifiers, performance figures and usage data for analytics, under Google's own Privacy Policy and not through this app. See <a href="https://support.google.com/ar/answer/12148145">how Google Play Services for AR handles your data</a>.</li>
+    <li><b>Google Play Services for AR</b> is a separate Google app (<a href="https://play.google.com/store/apps/details?id=com.google.ar.core">Play Store page</a>) that ARCore needs on the phone.</li>
+    <li><b>Turning it off.</b> Switch both ARCore switches off in Settings. To stop Google Play Services for AR altogether, uninstall or disable it in Android's settings under Apps.</li>
   </ul>
 </section>
 
